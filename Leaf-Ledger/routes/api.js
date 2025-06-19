@@ -3,6 +3,7 @@ const express = require('express');
 const router = express.Router();
 const fs = require('fs');
 const path = require('path');
+const fsPromises = require('fs').promises;
 
 /**
  * This function sets up all API routes.
@@ -588,43 +589,43 @@ module.exports = function(db, upload) {
         });
     });
 
-    router.post('/database/import', upload.single('db_import'), (req, res) => {
-        if (!req.file) {
-            return res.status(400).json({ error: 'No database file was uploaded.' });
+router.post('/database/import', upload.single('db_import'), (req, res) => {
+    if (!req.file) {
+        return res.status(400).json({ error: 'No database file was uploaded.' });
+    }
+
+    const tempPath = req.file.path;
+    const dbPath = path.join(__dirname, '..', 'data', 'leaf-ledger-db.sqlite');
+
+    console.log(`Attempting to import database from: ${tempPath}`);
+    console.log(`This will overwrite the current database at: ${dbPath}`);
+
+    db.close(async (err) => {
+        if (err) {
+            console.error('Error closing the database:', err.message);
+            return res.status(500).json({ error: 'Failed to close database before import.' });
         }
-
-        const tempPath = req.file.path;
-        const dbPath = path.join(__dirname, '..', 'data', 'leaf-ledger-db.sqlite');
-
-        console.log(`Attempting to import database from: ${tempPath}`);
-        console.log(`This will overwrite the current database at: ${dbPath}`);
 
         try {
-            db.close((err) => {
-                if (err) {
-                    console.error('Error closing the database:', err.message);
-                }
-                console.log('Database connection closed.');
+            await fsPromises.copyFile(tempPath, dbPath);
+            await fsPromises.unlink(tempPath);
 
-                fs.rename(tempPath, dbPath, (renameErr) => {
-                    if (renameErr) {
-                        console.error('Error replacing database file:', renameErr);
-                        return res.status(500).json({ error: 'Failed to replace the database file.' });
-                    }
+            console.log('Database file replaced successfully.');
+            res.status(200).json({ message: 'Database imported successfully.' });
 
-                    console.log('Database file replaced successfully.');
-                    res.status(200).json({ message: 'Database imported successfully.' });
+            console.log('Server is shutting down for restart to load new database...');
+            process.exit(1);
+        } catch (fileErr) {
+            console.error('Error during file replacement:', fileErr);
+            res.status(500).json({ error: 'Failed to replace the database file.' });
 
-                    console.log('Server is shutting down for restart to load new database...');
-                    process.exit(1);
-                });
-            });
-        } catch (e) {
-            console.error('A critical error occurred during database import:', e);
-            res.status(500).json({ error: 'A critical error occurred during the import process.' });
-            fs.unlink(tempPath, () => {});
+            try {
+                await fsPromises.unlink(tempPath);
+            } catch (_) {
+            }
         }
     });
+});
 
     return router;
 };
