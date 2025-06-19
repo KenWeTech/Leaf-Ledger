@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-title" content="Leaf Ledger">
+	<meta name="apple-mobile-web-app-status-bar-style" content="default">
+	<title>Inventory - Leaf Ledger</title>
+    <link rel="stylesheet" href="/css/style.css">
+	<link rel="icon" href="/assets/logo.png" type="image/png">
+	<link rel="apple-touch-icon" href="/assets/logo.png">
+	<link rel="manifest" href="/manifest.json">
+</head>
+<body class="is-loading">
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/strains.html">Strains</a></li>
+            <li><a href="#" onclick="location.reload(); return false;" class="logo-refresh">LEAF LEDGER</a></li>
+            <!-- <li><a href="/inventory.html">Inventory</a></li> -->
+            <li><a href="/sessions.html">Session Log</a></li>
+			<li><a href="#" id="logoutButton">Logout</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <h1>Inventory 📓</h1>
+        <div id="message-area"></div>
+        <a href="/add-inventory.html" class="button-link">Add New Inventory Item</a>
+
+      <div class="collapsible-section">
+		<h3 id="toggleFilter" style="cursor:pointer;">
+			▶ Filter & Sort Inventory
+		</h3>
+        <form id="filterSortInventoryForm" class="filter-form" style="display: none;">
+            <div class="form-group">
+                <label for="filterStrainName">Strain Name:</label>
+                <input type="text" name="strain_name" id="filterStrainName"> </div>
+            <div class="form-group">
+                <label for="filterStockStatus">Stock Status:</label>
+                <select name="stock_status" id="filterStockStatus">
+                    <option value="">Any</option>
+                    <option value="in_stock">In Stock</option>
+                    <option value="low_stock">Low Stock</option>
+                    <option value="out_of_stock">Out of Stock</option>
+                </select>
+            </div>
+             <div class="form-group">
+                <label for="filterUnit">Unit:</label>
+                <select name="unit" id="filterUnit">
+                    <option value="">Any Unit</option>
+                    <option value="grams">grams</option>
+                    <option value="ml">ml</option>
+                    <option value="piece">piece</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="filterSortBy">Sort By:</label>
+                <select name="sort_by" id="filterSortBy">
+                    <option value="strain_name_asc">Strain Name (A-Z)</option>
+                    <option value="last_updated_desc">Last Updated (Newest First)</option>
+                    <option value="current_quantity_asc">Quantity (Low-High)</option>
+                    <option value="current_quantity_desc">Quantity (High-Low)</option>
+                </select>
+            </div>
+            <button type="submit">Filter / Sort</button>
+            <button type="button" id="clearInventoryFiltersButton">Clear Filters</button>
+        </form>
+
+        <table id="inventoryTable">
+            <thead>
+                <tr>
+                    <th>Strain Name</th>
+                    <th>Start Qty</th>
+                    <th>On Hand</th>
+                    <th>Unit</th>
+                    <th>Releaf Point</th>
+                    <th>Last Updated</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+        <p id="noInventoryMessage" style="display:none;">No inventory items found or added yet.</p>
+    </div>
+    <script src="/js/inventory.js"></script>
+	<script src="/js/auth.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-title" content="Leaf Ledger">
+	<meta name="apple-mobile-web-app-status-bar-style" content="default">
+	<title>Add Inventory Item - Leaf Ledger</title>
+    <link rel="stylesheet" href="/css/style.css">
+	<link rel="icon" href="/assets/logo.png" type="image/png">
+	<link rel="apple-touch-icon" href="/assets/logo.png">
+	<link rel="manifest" href="/manifest.json">
+</head>
+<body class="is-loading">
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/strains.html">Strains</a></li>
+            <li><a href="#" onclick="location.reload(); return false;" class="logo-refresh">LEAF LEDGER</a></li>
+            <!-- <li><a href="/inventory.html">Inventory</a></li> -->
+            <li><a href="/sessions.html">Session Log</a></li>
+			<li><a href="#" id="logoutButton">Logout</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <h1>Add New Inventory Item</h1>
+        <div id="message-area"></div>
+        <form id="addInventoryForm"> <div class="form-group">
+                <label for="strain_id">Strain:*</label>
+                <select id="strain_id" name="strain_id" required>
+                    <option value="">Loading strains...</option>
+                    </select>
+            </div>
+            <div class="form-group">
+                <label for="total_quantity">Total Quantity Purchased:*</label>
+                <input type="number" id="total_quantity" name="total_quantity" step="0.01" min="0" required>
+            </div>
+			<div class="form-group">
+				<label for="amount_paid">Amount Paid ($):*</label>
+				<input type="number" id="amount_paid" name="amount_paid" step="0.01" min="0" required>
+				<small>Used to calculate updated price per unit.</small>
+			</div>
+            <div class="form-group">
+                <label for="unit">Unit:*</label>
+                <select id="unit" name="unit" required>
+                    <option value="grams">grams</option>
+                    <option value="ml">ml</option>
+                    <option value="piece">piece</option>
+                    </select>
+            </div>
+            <div class="form-group">
+                <label for="low_stock_threshold">Releaf Point (Low Stock Threshold):</label>
+                <input type="number" id="low_stock_threshold" name="low_stock_threshold" step="0.01" min="0">
+                <small>Alert when current quantity is below this value.</small>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="button-link">Add to Inventory</button>
+                <a href="/inventory.html" class="button-link button-link-secondary">← Back</a>
+            </div>
+        </form>
+    </div>
+    <script src="/js/inventory.js"></script> </body>
+	<script src="/js/auth.js" defer></script>
+</html>

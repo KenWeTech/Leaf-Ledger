@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-title" content="Leaf Ledger">
+	<meta name="apple-mobile-web-app-status-bar-style" content="default">
+	<title>Leaf Ledger</title>
+	<link rel="stylesheet" href="/css/style.css">
+	<link rel="icon" href="/assets/logo.png" type="image/png">
+	<link rel="apple-touch-icon" href="/assets/logo.png">
+	<link rel="manifest" href="/manifest.json">
+</head>
+<body class="is-loading">
+	<nav>
+		<ul>
+			<!-- <li><a href="/">Home</a></li> -->
+			<li><a href="/strains.html">Strains</a></li>
+			<li><a href="/inventory.html">Inventory</a></li>
+            <!-- <li><a href="#" onclick="location.reload(); return false;" class="logo-refresh">LEAF LEDGER</a></li> -->
+			<li><a href="/sessions.html">Session Log</a></li>
+			<li><a href="#" id="logoutButton">Logout</a></li>
+		</ul>
+	</nav>
+
+	<div class="container">
+		<h1 href="#" onclick="location.reload(); return false;" class="logo-refresh">LEAF LEDGER 🌿📓</h1>
+		
+		<h2>▫️The Rollup▫️</h2>
+		<ul id="dashboard-summary">
+			<li>Strain Roster: <strong id="total-strains">...</strong></li>
+			<li>Stash Total: <strong id="total-inventory">...</strong></li>
+			<li>The Weigh-In: <strong><span id="quantity-subtotal"></span>g</strong></li>
+			<li>Need To Releaf: <strong id="low-stock">...</strong></li>
+			<li>Toke Tally: <strong id="total-sessions">...</strong></li>
+			<li>SmokeSum: <strong>$<span id="inventory-subtotal"></span></strong></li>
+		</ul>
+
+		<h2>▫️Quick Hits▫️</h2>
+		<div class="button-group">
+			<a href="/feeling-lucky.html" class="button-link">Blaze Up?</a>
+			<a href="/favorites.html" class="button-link">Sticky Picks</a>
+			<a href="/add-session.html" class="button-link">Log Sesh</a>
+			<a href="/add-strain.html" class="button-link">Add Strain</a>
+			<a href="/add-inventory.html" class="button-link">Add Stash</a>
+		</div>
+
+		<div id="message-area"></div>
+	</div>
+
+    <footer class="page-footer">
+        <div class="container">
+            <div id="db-management-toggle" title="Database Management">
+                ⚙️
+            </div>
+            <div id="db-management-panel">
+                <div class="db-section">
+                    <h3>Export Database</h3>
+                    <p>Download a backup copy of the current database file.</p>
+                    <button id="db-export-button" class="button-link"<!--  style="background-color: #2980b9 -->;">Export Backup</button>
+                </div>
+                <div class="db-section danger-zone">
+                    <h3>Import Database</h3>
+                     <p>
+                        <strong class="warn">Warning:</strong> This will overwrite the current database with the uploaded file.
+                        This action is irreversible. The server will restart automatically after a successful import.
+                    </p>
+                    <form id="db-import-form">
+                        <input type="file" id="db-file-input" name="db_import" accept=".sqlite" required>
+                        <button type="submit" class="button-link" style="background-color: #c0392b;">Import & Replace Database</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+	<script src="/js/index.js" defer></script>
+	<script src="/js/auth.js" defer></script>
+    <script src="/js/manage.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-title" content="Leaf Ledger">
+	<meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Session Log - Leaf Ledger</title>
+    <link rel="stylesheet" href="/css/style.css">
+	<link rel="icon" href="/assets/logo.png" type="image/png">
+	<link rel="apple-touch-icon" href="/assets/logo.png">
+	<link rel="manifest" href="/manifest.json">
+</head>
+<body class="is-loading">
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/strains.html">Strains</a></li>
+            <li><a href="#" onclick="location.reload(); return false;" class="logo-refresh">LEAF LEDGER</a></li>
+            <li><a href="/inventory.html">Inventory</a></li>
+            <!-- <li><a href="/sessions.html">Session Log</a></li> -->
+			<li><a href="#" id="logoutButton">Logout</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <h1>Session Log 🌬📖</h1>
+        <div id="message-area"></div>
+        <a href="/add-session.html" class="button-link">Log New Session</a>
+
+      <div class="collapsible-section">
+		<h3 id="toggleFilter" style="cursor:pointer;">
+			▶ Filter & Sort Sessions
+		</h3>
+        <form id="filterSortSessionsForm" class="filter-form" style="display: none;">
+            <div class="form-group">
+                <label for="filterSessionStrainName">Strain Name:</label>
+                <input type="text" name="strain_name" id="filterSessionStrainName">
+            </div>
+            <div class="form-group">
+                <label for="filterMethod">Method:</label>
+                <select name="method" id="filterMethod">
+                    <option value="">Any Method</option>
+                    <option value="smoke">Smoke</option>
+                    <option value="vape">Vape</option>
+                    <option value="edible">Edible</option>
+                    <option value="wax">Wax</option>
+                    <option value="tincture">Tincture</option>
+                    <option value="other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="filterDateFrom">Date From:</label>
+                <input type="date" name="date_from" id="filterDateFrom">
+            </div>
+            <div class="form-group">
+                <label for="filterDateTo">Date To:</label>
+                <input type="date" name="date_to" id="filterDateTo">
+            </div>
+            <div class="form-group">
+                <label for="filterSortBySession">Sort By:</label>
+                <select name="sort_by" id="filterSortBySession">
+                    <option value="date_time_desc">Date (Newest First)</option>
+                    <option value="date_time_asc">Date (Oldest First)</option>
+                    <option value="strain_name_asc">Strain Name (A-Z)</option>
+                </select>
+            </div>
+            <button type="submit">Filter / Sort</button>
+            <button type="button" id="clearSessionsFiltersButton">Clear Filters</button>
+        </form>
+
+        <table id="sessionsTable">
+            <thead>
+                <tr>
+                    <th>Date/Time</th>
+                    <th>Strain</th>
+                    <th>Amount Used</th>
+                    <th>Unit</th>
+                    <th>Method</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+        <p id="noSessionsMessage" style="display:none;">No sessions logged yet or matching criteria.</p>
+    </div>
+    <script src="/js/sessions.js"></script>
+	<script src="/js/auth.js" defer></script>
+</body>
+</html>

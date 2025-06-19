@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-title" content="Leaf Ledger">
+	<meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Log New Session - Leaf Ledger</title>
+    <link rel="stylesheet" href="/css/style.css">
+	<link rel="icon" href="/assets/logo.png" type="image/png">
+	<link rel="apple-touch-icon" href="/assets/logo.png">
+	<link rel="manifest" href="/manifest.json">
+</head>
+<body class="is-loading">
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/strains.html">Strains</a></li>
+            <li><a href="#" onclick="location.reload(); return false;" class="logo-refresh">LEAF LEDGER</a></li>
+            <li><a href="/inventory.html">Inventory</a></li>
+            <!-- <li><a href="/sessions.html">Session Log</a></li> -->
+			<li><a href="#" id="logoutButton">Logout</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <h1>Log New Session</h1>
+        <div id="message-area"></div>
+        <form id="addSessionForm"> <div class="form-group">
+                <label for="inventory_id">Strain from Inventory:*</label>
+                <select id="inventory_id" name="inventory_id" required>
+                     <option value="">Loading inventory...</option>
+                    </select>
+            </div>
+            <div class="form-group">
+                <label for="date_time">Date & Time:*</label>
+                <input type="datetime-local" id="date_time" name="date_time" required>
+            </div>
+            <div class="form-group">
+                <label for="amount_used">Amount Used:*</label>
+                <input type="number" id="amount_used" name="amount_used" step="0.01" min="0" required>
+                <span id="amount_unit_display">grams</span> </div>
+            <div class="form-group">
+                <label for="method">Method:*</label>
+                <select id="method" name="method" required>
+                    <option value="Smoke">Smoke</option>
+                    <option value="Vape">Vape</option>
+                    <option value="Edible">Edible</option>
+                    <option value="Wax">Wax</option>
+                    <option value="Tincture">Tincture</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="effects">Effects (comma-separated tags, e.g., relaxed, euphoric):</label>
+                <input type="text" id="effects" name="effects">
+            </div>
+            <div class="form-group">
+                <label for="duration_minutes">Duration (minutes, optional):</label>
+                <input type="number" id="duration_minutes" name="duration_minutes" min="0">
+            </div>
+            <div class="form-group">
+                <label for="notes">Notes (optional):</label>
+                <textarea id="notes" name="notes" rows="4"></textarea>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="button-link">Log Session</button>
+                <a href="/sessions.html" class="button-link button-link-secondary">← Back</a>
+            </div>
+        </form>
+    </div>
+    <script src="/js/add-session.js"></script> </body>
+	<script src="/js/auth.js" defer></script>
+</html>

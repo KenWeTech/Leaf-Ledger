@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="mobile-web-app-capable" content="yes">
+	<meta name="apple-mobile-web-app-title" content="Leaf Ledger">
+	<meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>Strains - Leaf Ledger</title>
+    <link rel="stylesheet" href="/css/style.css">
+	<link rel="icon" href="/assets/logo.png" type="image/png">
+	<link rel="apple-touch-icon" href="/assets/logo.png">
+	<link rel="manifest" href="/manifest.json">
+</head>
+<body class="is-loading">
+    <nav>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <!-- <li><a href="/strains.html">Strains</a></li> -->
+            <li><a href="/inventory.html">Inventory</a></li>
+            <li><a href="#" onclick="location.reload(); return false;" class="logo-refresh">LEAF LEDGER</a></li>
+            <li><a href="/sessions.html">Session Log</a></li>
+			<li><a href="#" id="logoutButton">Logout</a></li>
+        </ul>
+    </nav>
+    <div class="container">
+        <h1>Strains 🌿</h1>
+        <div id="message-area"></div>
+        <a href="/add-strain.html" class="button-link">Add New Strain</a>
+
+        <div class="collapsible-section">
+		  <h3 id="toggleFilter" style="cursor:pointer;">
+			▶ Filter & Sort Strains
+		  </h3>
+		  <form id="filterSortForm" class="filter-form" style="display: none;">
+            <div class="form-group">
+                <label for="filterName">Name:</label>
+                <input type="text" name="name" id="filterName">
+            </div>
+            <div class="form-group">
+                <label for="filterType">Type:</label>
+                <select name="type" id="filterType">
+                    <option value="">Any Type</option>
+                    <option value="Indica">Indica</option>
+                    <option value="Sativa">Sativa</option>
+                    <option value="Hybrid">Hybrid</option>
+                </select>
+            </div>
+             <div class="form-group">
+                <label for="filterFavorite">Favorite:</label>
+                <select name="favorite" id="filterFavorite">
+                    <option value="">Any</option>
+                    <option value="1">Yes</option>
+                    <option value="0">No</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="filterStockStatus">Stock Status:</label>
+                 <select name="stock_status" id="filterStockStatus">
+                    <option value="">Any</option>
+                    <option value="in_stock">In Stock</option>
+                    <option value="out_of_stock">Out of Stock</option>
+                    {/* Low stock is more complex to filter on backend */}
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="filterSortBy">Sort By:</label>
+                <select name="sort_by" id="filterSortBy">
+                    <option value="name_asc">Name (A-Z)</option>
+                    <option value="thc_desc">THC (High-Low)</option>
+                    <option value="cbd_desc">CBD (High-Low)</option>
+                </select>
+            </div>
+            <button type="submit">Filter / Sort</button>
+            <button type="button" id="clearFiltersButton">Clear Filters</button>
+        </form>
+
+        <table id="strainsTable">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Type</th>
+                    <th>THC %</th>
+                    <th>CBD %</th>
+                    <th>Spot</th>
+                    <th>Fave</th>
+                    <th>Full Stash</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                </tbody>
+        </table>
+        <p id="noStrainsMessage" style="display:none;">No strains found matching your criteria, or no strains added yet.</p>
+    </div>
+    <script src="/js/strains.js"></script>
+	<script src="/js/auth.js" defer></script>
+</body>
+</html>
