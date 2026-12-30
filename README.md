@@ -8,7 +8,7 @@ A self-hosted cannabis inventory tracker and personal session journal. Keep trac
 
 ## Features
 
-- **The Rollup** — an overview of your strains, stash, remaining quantities, Releaf alerts, session count, and remaining stash value.
+- **The Rollup** — an overview of your strains, stash, remaining quantities, Releaf(refill) alerts, session count, and remaining stash value.
 - **Strains** — catalog strains by type, THC and CBD percentages, brand, and other details.
 - **Stash** — track separate purchases, amounts paid, remaining quantities, stock history, and storage details. Each purchase has its own cost.
 - **Session Log** — record consumption, methods, effects, duration, and notes. Logged consumption updates the associated stash item.
