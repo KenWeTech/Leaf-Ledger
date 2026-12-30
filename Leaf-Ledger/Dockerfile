@@ -1,32 +1,27 @@
-# Use official Node.js LTS image
-FROM node:20
+FROM node:24-bookworm-slim AS deps
 
-# Set working directory
 WORKDIR /app
 
-# Copy package files
+RUN apt-get update && apt-get install -y --no-install-recommends python3 make g++ && rm -rf /var/lib/apt/lists/*
+
 COPY package*.json ./
 
-# Install dependencies
-RUN npm install --omit=dev
+RUN if [ -f package-lock.json ]; then npm ci --omit=dev; else npm install --omit=dev; fi
 
-# public directory explicitly
-RUN mkdir -p public
+FROM node:24-bookworm-slim
 
-# **Explicitly create the 'data' directory**
-RUN mkdir -p data
+WORKDIR /app
 
-# **Explicitly create the 'ssl' directory**
-RUN mkdir -p ssl
+ENV NODE_ENV=production PORT=4420 DATA_DIR=/app/data
 
-# **Explicitly create the 'upload' directory**
-RUN mkdir -p upload
+COPY --from=deps /app/node_modules ./node_modules
 
-# Copy the rest of the application
-COPY . .
+COPY --chown=node:node . .
 
-# Expose the port your server runs on (adjust if different)
-EXPOSE 7000
+RUN mkdir -p /app/data /app/ssl && chown node:node /app/data /app/ssl
 
-# Start the app
-CMD [ "node", "server.js" ]
+USER node
+
+EXPOSE 4420
+
+CMD ["node", "server.js"]
