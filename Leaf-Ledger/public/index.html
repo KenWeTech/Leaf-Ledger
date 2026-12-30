@@ -12,38 +12,37 @@
 	<link rel="apple-touch-icon" href="/assets/logo.png">
 	<link rel="manifest" href="/manifest.json">
 </head>
-<body class="is-loading">
-	<nav>
+<body class="is-loading dashboard-page">
+	<nav aria-label="Main navigation">
 		<ul>
-			<!-- <li><a href="/">Home</a></li> -->
 			<li><a href="/strains.html">Strains</a></li>
-			<li><a href="/inventory.html">Inventory</a></li>
-            <!-- <li><a href="#" onclick="location.reload(); return false;" class="logo-refresh">LEAF LEDGER</a></li> -->
+			<li><a href="/inventory.html">Stash</a></li>
 			<li><a href="/sessions.html">Session Log</a></li>
 			<li><a href="#" id="logoutButton">Logout</a></li>
 		</ul>
 	</nav>
 
 	<div class="container">
-		<h1 href="#" onclick="location.reload(); return false;" class="logo-refresh">LEAF LEDGER 🌿📓</h1>
-		
-		<h2>▫️The Rollup▫️</h2>
+		<h1 class="logo-refresh brand-heading"><img class="brand-mark" src="/assets/logo-mark.png" alt="" width="40" height="40"> <span>LEAF LEDGER</span></h1>
+
+		<h2><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#rollup" xlink:href="/assets/icons.svg#rollup" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> The Rollup</h2>
 		<ul id="dashboard-summary">
 			<li>Strain Roster: <strong id="total-strains">...</strong></li>
 			<li>Stash Total: <strong id="total-inventory">...</strong></li>
-			<li>The Weigh-In: <strong><span id="quantity-subtotal"></span>g</strong></li>
+			<li>The Weigh-In: <strong><span id="quantity-subtotal"></span></strong></li>
 			<li>Need To Releaf: <strong id="low-stock">...</strong></li>
 			<li>Toke Tally: <strong id="total-sessions">...</strong></li>
-			<li>SmokeSum: <strong>$<span id="inventory-subtotal"></span></strong></li>
+			<li>SmokeSum: <strong><span id="inventory-subtotal"></span></strong></li>
 		</ul>
 
-		<h2>▫️Quick Hits▫️</h2>
+		<h2><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#bolt" xlink:href="/assets/icons.svg#bolt" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Quick Hits</h2>
 		<div class="button-group">
-			<a href="/feeling-lucky.html" class="button-link">Blaze Up?</a>
-			<a href="/favorites.html" class="button-link">Sticky Picks</a>
-			<a href="/add-session.html" class="button-link">Log Sesh</a>
-			<a href="/add-strain.html" class="button-link">Add Strain</a>
-			<a href="/add-inventory.html" class="button-link">Add Stash</a>
+			<a href="/feeling-lucky.html" class="button-link"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#flame" xlink:href="/assets/icons.svg#flame" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Blaze Up?</a>
+			<a href="/favorites.html" class="button-link"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#star" xlink:href="/assets/icons.svg#star" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Sticky Picks</a>
+			<a href="/add-session.html" class="button-link"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#plus-journal" xlink:href="/assets/icons.svg#plus-journal" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Log Sesh</a>
+			<a href="/add-strain.html" class="button-link"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#plus-leaf" xlink:href="/assets/icons.svg#plus-leaf" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Add Strain</a>
+			<a href="/add-inventory.html" class="button-link"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#plus-stash" xlink:href="/assets/icons.svg#plus-stash" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Quick Stash</a>
+            <a href="/inventory.html?stock_status=low_stock" class="button-link"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#alert" xlink:href="/assets/icons.svg#alert" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Re-Up?</a>
 		</div>
 
 		<div id="message-area"></div>
@@ -51,32 +50,41 @@
 
     <footer class="page-footer">
         <div class="container">
-            <div id="db-management-toggle" title="Database Management">
-                ⚙️
-            </div>
+            <button type="button" id="db-management-toggle" title="Settings" aria-label="Settings" aria-controls="db-management-panel" aria-expanded="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#settings" xlink:href="/assets/icons.svg#settings" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg></button>
             <div id="db-management-panel">
+                <h2>Settings</h2>
+                <div class="db-section">
+                    <h3>Account</h3>
+                    <div id="account-message" role="status"></div>
+                    <form id="accountForm"><div class="form-group"><label for="username">Username</label><input type="text" id="username" name="username" required autocomplete="username" maxlength="64"></div><div class="form-group"><label for="currentPassword">Current password</label><input type="password" id="currentPassword" name="currentPassword" required autocomplete="current-password"></div><div class="form-group"><label for="password">New password</label><input type="password" id="password" name="password" required minlength="8" autocomplete="new-password"></div><div class="form-group password-policy" id="password-policy"><p class="unit-note">Use at least 8 characters.</p><label><input type="checkbox" name="allowShortPassword" id="allowShortPassword"> Allow a shorter password (less secure)</label></div><button class="button-link" type="submit">Save Account</button></form>
+                </div>
+                <h3>Database Management</h3>
                 <div class="db-section">
                     <h3>Export Database</h3>
                     <p>Download a backup copy of the current database file.</p>
-                    <button id="db-export-button" class="button-link"<!--  style="background-color: #2980b9 -->;">Export Backup</button>
+                    <button id="db-export-button" class="button-link">Export Backup</button>
                 </div>
                 <div class="db-section danger-zone">
                     <h3>Import Database</h3>
                      <p>
                         <strong class="warn">Warning:</strong> This will overwrite the current database with the uploaded file.
-                        This action is irreversible. The server will restart automatically after a successful import.
+                        A recovery backup is saved before the replacement. Your account is not affected.
                     </p>
                     <form id="db-import-form">
                         <input type="file" id="db-file-input" name="db_import" accept=".sqlite" required>
                         <button type="submit" class="button-link" style="background-color: #c0392b;">Import & Replace Database</button>
                     </form>
                 </div>
+                <div id="settings-version" class="ledger-version">Leaf Ledger</div>
             </div>
         </div>
     </footer>
 
-	<script src="/js/index.js" defer></script>
-	<script src="/js/auth.js" defer></script>
+	<script src="/js/escape.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/index.js" defer></script>
     <script src="/js/manage.js" defer></script>
+    <script src="/js/account.js" defer></script>
 </body>
 </html>

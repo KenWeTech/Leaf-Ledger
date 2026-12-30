@@ -6,32 +6,29 @@
     <meta name="mobile-web-app-capable" content="yes">
 	<meta name="apple-mobile-web-app-title" content="Leaf Ledger">
 	<meta name="apple-mobile-web-app-status-bar-style" content="default">
-	<title>Inventory - Leaf Ledger</title>
+	<title>Stash - Leaf Ledger</title>
     <link rel="stylesheet" href="/css/style.css">
 	<link rel="icon" href="/assets/logo.png" type="image/png">
 	<link rel="apple-touch-icon" href="/assets/logo.png">
 	<link rel="manifest" href="/manifest.json">
 </head>
 <body class="is-loading">
-    <nav>
+    <nav aria-label="Main navigation">
         <ul>
             <li><a href="/">Home</a></li>
             <li><a href="/strains.html">Strains</a></li>
-            <li><a href="#" onclick="location.reload(); return false;" class="logo-refresh">LEAF LEDGER</a></li>
-            <!-- <li><a href="/inventory.html">Inventory</a></li> -->
+            <li><a href="#" class="logo-refresh" aria-label="Refresh this page">LEAF LEDGER</a></li>
             <li><a href="/sessions.html">Session Log</a></li>
 			<li><a href="#" id="logoutButton">Logout</a></li>
         </ul>
     </nav>
     <div class="container">
-        <h1>Inventory 📓</h1>
+        <h1><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#stash" xlink:href="/assets/icons.svg#stash" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Stash</h1>
         <div id="message-area"></div>
-        <a href="/add-inventory.html" class="button-link">Add New Inventory Item</a>
+        <a href="/add-inventory.html" class="button-link">Add To Stash</a>
 
       <div class="collapsible-section">
-		<h3 id="toggleFilter" style="cursor:pointer;">
-			▶ Filter & Sort Inventory
-		</h3>
+		<h3><button type="button" id="toggleFilter" class="filter-toggle" aria-expanded="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron" xlink:href="/assets/icons.svg#chevron" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Filter & Sort Stash</button></h3>
         <form id="filterSortInventoryForm" class="filter-form" style="display: none;">
             <div class="form-group">
                 <label for="filterStrainName">Strain Name:</label>
@@ -49,9 +46,15 @@
                 <label for="filterUnit">Unit:</label>
                 <select name="unit" id="filterUnit">
                     <option value="">Any Unit</option>
-                    <option value="grams">grams</option>
-                    <option value="ml">ml</option>
-                    <option value="piece">piece</option>
+                    <option value="grams">Grams (g)</option>
+                    <option value="ounces">Ounces (oz)</option>
+                    <option value="mg">Milligrams (mg)</option>
+                    <option value="kg">Kilograms (kg)</option>
+                    <option value="lb">Pounds (lb)</option>
+                    <option value="ml">Milliliters (mL)</option>
+                    <option value="liters">Liters (L)</option>
+                    <option value="fl_oz">US fluid ounces (fl oz)</option>
+                    <option value="piece">Pieces / items</option>
                 </select>
             </div>
             <div class="form-group">
@@ -59,21 +62,23 @@
                 <select name="sort_by" id="filterSortBy">
                     <option value="strain_name_asc">Strain Name (A-Z)</option>
                     <option value="last_updated_desc">Last Updated (Newest First)</option>
-                    <option value="current_quantity_asc">Quantity (Low-High)</option>
-                    <option value="current_quantity_desc">Quantity (High-Low)</option>
+                    <option value="current_quantity_asc">Quantity by Unit (Low-High)</option>
+                    <option value="current_quantity_desc">Quantity by Unit (High-Low)</option>
                 </select>
             </div>
             <button type="submit">Filter / Sort</button>
             <button type="button" id="clearInventoryFiltersButton">Clear Filters</button>
         </form>
 
-        <table id="inventoryTable">
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="Scrollable records table"><table id="inventoryTable">
             <thead>
                 <tr>
                     <th>Strain Name</th>
-                    <th>Start Qty</th>
+                    <th>Purchased Qty</th>
                     <th>On Hand</th>
                     <th>Unit</th>
+                    <th>Amount Paid</th>
+                    <th>Remaining Value</th>
                     <th>Releaf Point</th>
                     <th>Last Updated</th>
                     <th>Actions</th>
@@ -81,10 +86,12 @@
             </thead>
             <tbody>
                 </tbody>
-        </table>
-        <p id="noInventoryMessage" style="display:none;">No inventory items found or added yet.</p>
+        </table></div>
+        <p id="noInventoryMessage" style="display:none;">No stash items found or added yet.</p>
     </div>
+    <script src="/js/escape.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/auth.js"></script>
     <script src="/js/inventory.js"></script>
-	<script src="/js/auth.js" defer></script>
 </body>
 </html>

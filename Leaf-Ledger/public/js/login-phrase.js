@@ -500,9 +500,8 @@ const phrases = [
   "They see you rolling and they hating",
   "Pot luck winner",
   "Educate before you medicate",
-  
-];
 
+];
 
 const phraseEl = document.getElementById("random-phrase");
 const randomIndex = Math.floor(Math.random() * phrases.length);

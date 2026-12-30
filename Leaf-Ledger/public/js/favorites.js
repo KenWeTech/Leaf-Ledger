@@ -4,7 +4,6 @@ fetch('/api/favorites')
 		const container = document.getElementById('favorites-container');
 		container.innerHTML = '';
 
-		
 		if (!strains.length) {
 			container.innerHTML = '<p>No favorite strains found.</p>';
 			return;
@@ -18,14 +17,14 @@ fetch('/api/favorites')
 				.split(',')
 				.map(e => e.trim())
 				.filter(Boolean)
-				.map((e, i) => `<span class="tag tag-${i % 5}">${e}</span>`)
+				.map((e, i) => `<span class="tag tag-${i % 5}">${escapeHtml(e) }</span>`)
 				.join(' ') || '<span class="tag tag-0">None</span>';
 			card.innerHTML = `
-				<h2>${strain.name}</h2>
-				<p><strong>Type:</strong> ${strain.type}</p>
-				<p><strong>THC:</strong> ${strain.thc_percent}% | <strong>CBD:</strong> ${strain.cbd_percent}%</p>
-				<p><strong>Storage:</strong> ${strain.storage_location || 'Unknown'}</p>
-				<p><strong>Inventory Total:</strong> ${strain.total_current_quantity ?? 0}g</p>
+				<h2>${escapeHtml(strain.name)}</h2>
+				<p><strong>Type:</strong> ${escapeHtml(strain.type||"Unknown")}</p>
+				<p><strong>THC:</strong> ${escapeHtml(strain.thc_percent)}% | <strong>CBD:</strong> ${escapeHtml(strain.cbd_percent)}%</p>
+				<p><strong>Storage:</strong> ${escapeHtml(strain.storage_location || 'Unknown')}</p>
+				<p><strong>Stash Total:</strong> ${escapeHtml(formatQuantities(strain.quantities))}</p>
 				<p><strong>Effects:</strong> ${effectsHTML}</p>
 
 			`;

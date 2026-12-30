@@ -6,68 +6,79 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Leaf Ledger">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>Edit Inventory Item - Leaf Ledger</title>
+  <title>Edit Stash Item - Leaf Ledger</title>
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="icon" href="/assets/logo.png" type="image/png">
   <link rel="apple-touch-icon" href="/assets/logo.png">
   <link rel="manifest" href="/manifest.json">
 </head>
 <body class="is-loading">
-  <nav>
+  <nav aria-label="Main navigation">
     <ul>
       <li><a href="/">Home</a></li>
       <li><a href="/strains.html">Strains</a></li>
-            <li><a href="#" onclick="location.reload(); return false;" class="logo-refresh">LEAF LEDGER</a></li>
-      <!-- <li><a href="/inventory.html">Inventory</a></li> -->
+            <li><a href="#" class="logo-refresh" aria-label="Refresh this page">LEAF LEDGER</a></li>
       <li><a href="/sessions.html">Session Log</a></li>
 	  <li><a href="#" id="logoutButton">Logout</a></li>
     </ul>
   </nav>
 
   <div class="container">
-    <h1>Edit Inventory Item</h1>
+    <h1><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#edit" xlink:href="/assets/icons.svg#edit" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Edit Stash Item</h1>
     <div id="message-area"></div>
     <form id="editInventoryForm">
       <input type="hidden" id="inventory_id" name="id" />
 
       <div class="form-group">
         <label for="strain_id">Strain:*</label>
-        <select id="strain_id" name="strain_id" required>
+        <select id="strain_id" name="strain_id" disabled>
           <option value="">Loading strains...</option>
         </select>
       </div>
 
       <div class="form-group">
+        <label for="unit">Unit:*</label>
+        <select id="unit" name="unit" required>
+          <option value="grams">Grams (g)</option>
+                    <option value="ounces">Ounces (oz)</option>
+                    <option value="mg">Milligrams (mg)</option>
+                    <option value="kg">Kilograms (kg)</option>
+                    <option value="lb">Pounds (lb)</option>
+                    <option value="ounces_grams">Ounces + grams</option>
+          <option value="ml">Milliliters (mL)</option>
+                    <option value="liters">Liters (L)</option>
+                    <option value="fl_oz">US fluid ounces (fl oz)</option>
+          <option value="piece">Pieces / items</option>
+        </select>
+      </div>
+            <p id="quantity-conversion-note" class="unit-note" hidden>Enter ounces and grams separately. Mixed quantities are saved in grams, to six decimal places.</p>
+            <div class="form-group">
         <label for="total_quantity">Total Quantity Purchased:*</label>
         <input
           type="number"
           id="total_quantity"
           name="total_quantity"
-          step="0.01"
-          min="0"
+          step="0.000001"
+          min="0.000001"
           required
         />
       </div>
 
       <div class="form-group">
-        <label for="current_quantity">Current Quantity (if different from total):</label>
+        <label for="amount_paid">Amount Paid ($):</label>
+        <input type="number" id="amount_paid" name="amount_paid" step="0.01" min="0" />
+        <small>Leave blank if the purchase cost is unknown. Enter 0 for a free item.</small>
+      </div>
+      <div class="form-group">
+        <label for="current_quantity">Current Quantity:</label>
         <input
           type="number"
           id="current_quantity"
           name="current_quantity"
-          step="0.01"
+          step="0.000001"
           min="0"
         />
-        <small>Leave blank to use Total Quantity.</small>
-      </div>
-
-      <div class="form-group">
-        <label for="unit">Unit:*</label>
-        <select id="unit" name="unit" required>
-          <option value="grams">grams</option>
-          <option value="ml">ml</option>
-          <option value="piece">piece</option>
-        </select>
+        <small>Leave blank to keep the current quantity.</small>
       </div>
 
       <div class="form-group">
@@ -76,20 +87,22 @@
           type="number"
           id="low_stock_threshold"
           name="low_stock_threshold"
-          step="0.01"
+          step="0.000001"
           min="0"
         />
-        <small>Alert when current quantity is below this value.</small>
+        <small>Alert when current quantity is at or below this value. Leave blank or enter 0 to disable.</small>
       </div>
 
       <div class="form-actions">
         <button type="submit" class="button-link">Save Changes</button>
-        <a href="/inventory.html" class="button-link button-link-secondary">← Back</a>
+        <a href="/inventory.html" class="button-link button-link-secondary"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#back" xlink:href="/assets/icons.svg#back" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Back</a>
       </div>
     </form>
   </div>
 
-  <script src="/js/inventory.js"></script>
-  <script src="/js/auth.js" defer></script>
+  <script src="/js/escape.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/inventory.js"></script>
 </body>
 </html>

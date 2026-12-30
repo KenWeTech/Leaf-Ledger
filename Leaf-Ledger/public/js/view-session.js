@@ -17,18 +17,18 @@ async function loadSessionDetails() {
 
 	const formattedDate = new Date(session.date_time).toLocaleString();
 	const effects = session.effects
-	  ? session.effects.split(',').map((e, i) => `<span class="tag tag-${i % 5}">${e.trim()}</span>`).join(' ')
+	  ? session.effects.split(',').map((e, i) => `<span class="tag tag-${i % 5}">${escapeHtml(e.trim()) }</span>`).join(' ')
 	  : '<span class="tag tag-0">None</span>';
 
 	sessionDetails.innerHTML = `
 	  <div class="session-card">
 		<p><strong>Date/Time:</strong> ${formattedDate}</p>
-		<p><strong>Strain:</strong> ${session.strain_name || "N/A"} ${session.type ? `(${session.type})` : ""}</p>
-		<p><strong>Amount Used:</strong> ${session.amount_used ?? "N/A"} ${session.unit || ""}</p>
-		<p><strong>Method:</strong> ${session.method || "N/A"}</p>
-		<p><strong>Duration:</strong> ${session.duration_minutes ? session.duration_minutes + " minutes" : "N/A"}</p>
+		<p><strong>Strain:</strong> ${escapeHtml(session.strain_name || "N/A")} ${session.type ? `(${escapeHtml(session.type)})` : ""}</p>
+		<p><strong>Amount Used:</strong> ${escapeHtml(session.amount_used ?? "N/A")} ${escapeHtml(unitLabel(session.unit,session.amount_used))}</p>
+		<p><strong>Method:</strong> ${escapeHtml(session.method || "N/A")}</p>
+		<p><strong>Duration:</strong> ${escapeHtml(session.duration_minutes != null ? session.duration_minutes + " minutes" : "N/A")}</p>
 		<p><strong>Effects:</strong> ${effects}</p>
-		<p><strong>Notes:</strong> ${session.notes || "None"}</p>
+		<p><strong>Notes:</strong> ${escapeHtml(session.notes || "None")}</p>
 	  </div>
 	`;
 

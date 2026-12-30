@@ -3,7 +3,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const messageArea = document.getElementById("message-area");
 
   function showMessage(text, type = "success") {
-    messageArea.innerHTML = `<div class="alert ${type === "error" ? "alert-error" : "alert-success"}">${text}</div>`;
+    messageArea.innerHTML = `<div class="alert ${type === "error" ? "alert-error" : "alert-success"}">${escapeHtml(text)}</div>`;
     setTimeout(() => {
       messageArea.innerHTML = "";
     }, 4000);

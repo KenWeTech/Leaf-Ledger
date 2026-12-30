@@ -1,4 +1,4 @@
-// public/js/strains.js
+
 document.addEventListener('DOMContentLoaded', () => {
     const strainsTableBody = document.querySelector('#strainsTable tbody');
     const noStrainsMessage = document.getElementById('noStrainsMessage');
@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const messageArea = document.getElementById('message-area');
 
     function displayMessage(text, type = 'success') {
-        messageArea.innerHTML = `<div class="alert ${type === 'error' ? 'alert-error' : 'alert-success'}">${text}</div>`;
+        messageArea.innerHTML = `<div class="alert ${type === 'error' ? 'alert-error' : 'alert-success'}">${escapeHtml(text)}</div>`;
         setTimeout(() => messageArea.innerHTML = '', 5000);
     }
 
@@ -15,10 +15,9 @@ document.addEventListener('DOMContentLoaded', () => {
     const redirectedMessage = params.get('message');
     const redirectedMessageType = params.get('messageType');
     if (redirectedMessage) {
-        displayMessage(decodeURIComponent(redirectedMessage), redirectedMessageType || 'success');
+        displayMessage(redirectedMessage, redirectedMessageType || 'success');
         window.history.replaceState({}, document.title, "/strains.html");
     }
-
 
     async function fetchAndDisplayStrains(queryParams = '') {
         try {
@@ -50,21 +49,21 @@ document.addEventListener('DOMContentLoaded', () => {
         strains.forEach(strain => {
             const row = strainsTableBody.insertRow();
             row.innerHTML = `
-                <td><a href="/view-strain.html?id=${strain.id}">${strain.name || 'N/A'}</a></td>
-                <td>${strain.type || 'N/A'}</td>
-                <td>${strain.thc_percent !== null ? strain.thc_percent.toFixed(1) : '0.0'}%</td>
-                <td>${strain.cbd_percent !== null ? strain.cbd_percent.toFixed(1) : '0.0'}%</td>
-                <td>${strain.storage_location || 'N/A'}</td>
-                <td>${strain.favorite ? '❤️ Yes' : 'No'}</td>
-                <td>${(strain.total_current_quantity || 0).toFixed(2)}</td>
-                <td>
-                    <a href="/edit-strain.html?id=${strain.id}" class="button-link edit">Edit</a>
-                    <button class="delete" data-id="${strain.id}">Delete</button>
+                <td><a href="/view-strain.html?id=${escapeHtml(strain.id)}">${escapeHtml(strain.name || 'N/A')}</a></td>
+                <td>${escapeHtml(strain.type || 'Unknown')}</td>
+                <td>${strain.thc_percent !== null ? escapeHtml(strain.thc_percent) : '0.0'}%</td>
+                <td>${strain.cbd_percent !== null ? escapeHtml(strain.cbd_percent) : '0.0'}%</td>
+                <td>${escapeHtml(strain.storage_location || 'N/A')}</td>
+                <td>${strain.favorite ? ledgerIcon('heart', 'favorite-icon') + ' Yes' : 'No'}</td>
+                <td>${escapeHtml(formatQuantities(strain.quantities))}</td>
+                <td class="row-actions">
+                    <a href="/edit-strain.html?id=${escapeHtml(strain.id)}" class="button-link edit">Edit</a>
+                    <button class="button-link delete" data-id="${escapeHtml(strain.id)}">Delete</button>
                 </td>
             `;
             const deleteButton = row.querySelector('.delete');
             deleteButton.addEventListener('click', async () => {
-                if (confirm(`Are you sure you want to delete strain "${strain.name}"? This action cannot be undone.`)) {
+                if (await ledgerConfirm(`Are you sure you want to delete strain "${strain.name}"? This action cannot be undone.`)) {
                     try {
                         const deleteResponse = await fetch(`/api/strains/${strain.id}`, { method: 'DELETE' });
                         const result = await deleteResponse.json();
@@ -114,7 +113,7 @@ document.addEventListener('DOMContentLoaded', () => {
     toggle.addEventListener("click", () => {
       const isVisible = form.style.display === "block";
       form.style.display = isVisible ? "none" : "block";
-      toggle.textContent = (isVisible ? "▶" : "▼") + " Filter & Sort Strains";
+      toggle.setAttribute("aria-expanded",String(!isVisible));
     });
   }
 

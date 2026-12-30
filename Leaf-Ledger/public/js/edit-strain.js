@@ -1,4 +1,4 @@
-// public/js/edit-strains.js
+
 document.addEventListener("DOMContentLoaded", () => {
   const strainId = new URLSearchParams(window.location.search).get("id");
   const form = document.getElementById("editStrainForm");
@@ -6,7 +6,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function displayMessage(text, type = "success") {
     if (!messageArea) return;
-    messageArea.innerHTML = `<div class="alert ${type === "error" ? "alert-error" : "alert-success"}">${text}</div>`;
+    messageArea.innerHTML = `<div class="alert ${type === "error" ? "alert-error" : "alert-success"}">${escapeHtml(text)}</div>`;
     setTimeout(() => {
       messageArea.innerHTML = "";
     }, 5000);
@@ -20,14 +20,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       form.strain_id.value = strain.id;
       form.name.value = strain.name || "";
-      form.type.value = strain.type || "Indica";
+      form.type.value = strain.type || "Unknown";
       form.thc_percent.value = strain.thc_percent ?? "";
       form.cbd_percent.value = strain.cbd_percent ?? "";
       form.brand.value = strain.brand || "";
       form.batch_number.value = strain.batch_number || "";
       form.source.value = strain.source || "";
       form.purchase_date.value = strain.purchase_date || "";
-      form.price_per_unit.value = strain.price_per_unit ?? "";
       form.storage_location.value = strain.storage_location || "";
       form.favorite.checked = strain.favorite === 1 || strain.favorite === true;
     } catch (err) {

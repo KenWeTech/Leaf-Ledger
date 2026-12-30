@@ -19,6 +19,7 @@
 		<h3 id="random-phrase"></h3>
         <div id="login-message-area"></div>
         <form id="loginForm">
+            <div id="setupFields" hidden><p>Create your Leaf Ledger account.</p><p class="setup-warning">Set up your account before exposing this server to an untrusted network.</p></div>
             <div class="form-group">
                 <label for="username">Username</label>
                 <input type="text" id="username" name="username" required autocomplete="username">
@@ -27,11 +28,12 @@
                 <label for="password">Password</label>
                 <input type="password" id="password" name="password" required autocomplete="current-password">
             </div>
+            <div class="form-group password-policy" id="password-policy" hidden><p class="unit-note">Use at least 8 characters.</p><label><input type="checkbox" name="allowShortPassword" id="allowShortPassword"> Allow a shorter password (less secure)</label></div>
             <button type="submit" class="button-link">Login</button>
         </form>
     </div>
 
-	<script src="/js/login-phrase.js"></script>
+	<script src="/js/ui.js"></script><script src="/js/login-phrase.js"></script>
     <script src="/js/login.js"></script>
 </body>
 </html>

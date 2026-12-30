@@ -14,15 +14,17 @@
 </head>
 <body class="is-loading">
   <div class="container-view">
-    <a href="/sessions.html" class="back-link">← Back to Sessions</a>
-    <h1>📝 Session Details</h1>
+    <a href="/sessions.html" class="back-link"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#back" xlink:href="/assets/icons.svg#back" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Back to Sessions</a>
+    <h1><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#journal" xlink:href="/assets/icons.svg#journal" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Session Details</h1>
     <div id="sessionDetails">Loading...</div>
     <div class="button-group">
-      <a id="editLink" class="button-link">✏️ Edit</a>
+      <a id="editLink" class="button-link edit"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#edit" xlink:href="/assets/icons.svg#edit" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Edit</a>
     </div>
   </div>
 
-  <script src="/js/view-session.js" defer></script>
-  <script src="/js/auth.js" defer></script>
+  <script src="/js/escape.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/view-session.js" defer></script>
 </body>
 </html>

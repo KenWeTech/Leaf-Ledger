@@ -13,23 +13,22 @@
 	<link rel="manifest" href="/manifest.json">
 </head>
 <body class="is-loading">
-    <nav>
+    <nav aria-label="Main navigation">
         <ul>
             <li><a href="/">Home</a></li>
             <li><a href="/strains.html">Strains</a></li>
-            <li><a href="#" onclick="location.reload(); return false;" class="logo-refresh">LEAF LEDGER</a></li>
-            <li><a href="/inventory.html">Inventory</a></li>
-            <!-- <li><a href="/sessions.html">Session Log</a></li> -->
+            <li><a href="#" class="logo-refresh" aria-label="Refresh this page">LEAF LEDGER</a></li>
+            <li><a href="/inventory.html">Stash</a></li>
 			<li><a href="#" id="logoutButton">Logout</a></li>
         </ul>
     </nav>
     <div class="container">
-        <h1>Log New Session</h1>
+        <h1><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#plus" xlink:href="/assets/icons.svg#plus" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Log New Session</h1>
         <div id="message-area"></div>
         <form id="addSessionForm"> <div class="form-group">
-                <label for="inventory_id">Strain from Inventory:*</label>
+                <label for="inventory_id">Strain from Stash:*</label>
                 <select id="inventory_id" name="inventory_id" required>
-                     <option value="">Loading inventory...</option>
+                     <option value="">Loading stash...</option>
                     </select>
             </div>
             <div class="form-group">
@@ -37,9 +36,10 @@
                 <input type="datetime-local" id="date_time" name="date_time" required>
             </div>
             <div class="form-group">
+                <label for="amount_unit">Amount unit:</label><select id="amount_unit" name="amount_unit" required disabled><option value="">Select stash item first</option></select>
                 <label for="amount_used">Amount Used:*</label>
-                <input type="number" id="amount_used" name="amount_used" step="0.01" min="0" required>
-                <span id="amount_unit_display">grams</span> </div>
+                <input type="number" id="amount_used" name="amount_used" step="0.000001" min="0.000001" required>
+                <small id="amount_unit_display" class="unit-note"></small> </div>
             <div class="form-group">
                 <label for="method">Method:*</label>
                 <select id="method" name="method" required>
@@ -65,10 +65,13 @@
             </div>
             <div class="form-actions">
                 <button type="submit" class="button-link">Log Session</button>
-                <a href="/sessions.html" class="button-link button-link-secondary">← Back</a>
+                <a href="/sessions.html" class="button-link button-link-secondary"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#back" xlink:href="/assets/icons.svg#back" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Back</a>
             </div>
         </form>
     </div>
-    <script src="/js/add-session.js"></script> </body>
-	<script src="/js/auth.js" defer></script>
+    <script src="/js/escape.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/add-session.js"></script>
+</body>
 </html>

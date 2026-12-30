@@ -1,19 +1,21 @@
-// leaf-ledger/routes/pages.js
+
 const express = require('express');
 const path = require('path');
 const router = express.Router();
 
 module.exports = function(requireAuthForPage) {
     router.get('/login.html', (req, res) => {
-        if (req.session.userId) {
+        if (require('./auth').loggedIn(req)) {
             return res.redirect('/');
         }
         res.sendFile(path.join(__dirname, '..', 'public', 'login.html'));
     });
 
-    router.get('/', requireAuthForPage, (req, res) => {
+    router.get(['/', '/index.html'], requireAuthForPage, (req, res) => {
         res.sendFile(path.join(__dirname, '..', 'public', 'index.html'));
     });
+
+    router.get('/account.html', requireAuthForPage, (req, res) => res.redirect('/#settings'));
 
     const appHtmlPages = [
         'strains.html', 'add-strain.html', 'edit-strain.html', 'view-strain.html',

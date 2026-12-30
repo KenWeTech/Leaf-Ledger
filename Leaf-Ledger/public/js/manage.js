@@ -6,10 +6,14 @@ document.addEventListener('DOMContentLoaded', () => {
 	const toggleIcon = document.getElementById('db-management-toggle');
 	const managementPanel = document.getElementById('db-management-panel');
 
-	toggleIcon.addEventListener('click', () => {
-		const isVisible = managementPanel.style.display === 'block';
-		managementPanel.style.display = isVisible ? 'none' : 'block';
-	});
+    function setSettings(open) {
+        managementPanel.style.display = open ? 'block' : 'none';
+        toggleIcon.setAttribute('aria-expanded', String(open));
+        if (open) requestAnimationFrame(() => managementPanel.scrollIntoView({block:'start',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));
+    }
+    toggleIcon.addEventListener('click', () => setSettings(toggleIcon.getAttribute('aria-expanded') !== 'true'));
+    if (location.hash === '#settings') setSettings(true);
+    fetch('/version').then(r=>r.ok?r.json():null).then(data=>{if(data)document.getElementById('settings-version').textContent='Leaf Ledger · v'+data.version;}).catch(()=>{});
 
 	exportButton.addEventListener('click', () => {
 		window.location.href = '/api/database/export';
@@ -19,18 +23,10 @@ document.addEventListener('DOMContentLoaded', () => {
 		e.preventDefault();
 
 		if (!fileInput.files || fileInput.files.length === 0) {
-			alert('Please select a database file to import.');
+			await ledgerAlert('Please select a database file to import.');
 			return;
 		}
-		
-		const fileName = fileInput.files[0].name;
-		if (fileName !== 'leaf-ledger-db.sqlite') {
-			if (!confirm(`The selected file is named "${fileName}". For best results, it should be named "leaf-ledger-db.sqlite". Are you sure you want to proceed?`)) {
-				return;
-			}
-		}
-
-		if (!confirm('DANGER: Are you absolutely sure you want to overwrite the current database? This cannot be undone.')) {
+        if (!await ledgerConfirm('DANGER: Are you absolutely sure you want to overwrite the current database? A recovery backup will be saved.')) {
 			return;
 		}
 
@@ -46,15 +42,15 @@ document.addEventListener('DOMContentLoaded', () => {
 			const result = await response.json();
 
 			if (response.ok) {
-				messageArea.innerHTML = `<div class="message success">${result.message} The server is restarting... Please refresh the page in a moment.</div>`;
-				alert('Import successful! The server is restarting. Please refresh the page in a moment.');
+				messageArea.innerHTML = `<div class="message success">${escapeHtml(result.message)}</div>`;
+				fileInput.value=''; setTimeout(()=>location.reload(),1000);
 			} else {
 				throw new Error(result.error || 'An unknown error occurred.');
 			}
 		} catch (error) {
 			console.error('Import failed:', error);
-			messageArea.innerHTML = `<div class="message error">Import failed: ${error.message}</div>`;
-			alert(`Import failed: ${error.message}`);
+			messageArea.innerHTML = `<div class="message error">Import failed: ${escapeHtml(error.message)}</div>`;
+			await ledgerAlert(`Import failed: ${error.message}`);
 		}
 	});
 });

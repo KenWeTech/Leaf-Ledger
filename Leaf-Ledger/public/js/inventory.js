@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function displayMessage(text, type = "success") {
     if (!messageArea) return;
-    messageArea.innerHTML = `<div class="alert ${type === "error" ? "alert-error" : "alert-success"}">${text}</div>`;
+    messageArea.innerHTML = `<div class="alert ${type === "error" ? "alert-error" : "alert-success"}">${escapeHtml(text)}</div>`;
     setTimeout(() => {
       if (messageArea) messageArea.innerHTML = "";
     }, 5000);
@@ -22,10 +22,11 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       const queryParams = new URLSearchParams(filters).toString();
       const response = await fetch(`/api/inventory?${queryParams}`);
-      if (!response.ok) throw new Error("Failed to fetch inventory data");
+      if (!response.ok) throw new Error("Failed to fetch stash data");
       const data = await response.json();
 
       if (data.length === 0) {
+        noInventoryMessage.textContent=filters.stock_status==='low_stock'?'Nothing to Releaf right now.':'No stash items match.';
         noInventoryMessage.style.display = "block";
         inventoryTableBody.innerHTML = "";
       } else {
@@ -33,11 +34,11 @@ document.addEventListener("DOMContentLoaded", () => {
         renderInventoryTable(data);
       }
     } catch (error) {
-      console.error("Error fetching inventory data:", error);
-      displayMessage(`Error fetching inventory: ${error.message}`, "error");
+      console.error("Error fetching stash data:", error);
+      displayMessage(`Error fetching stash: ${error.message}`, "error");
       if (inventoryTableBody) inventoryTableBody.innerHTML = "";
       if (noInventoryMessage) {
-        noInventoryMessage.textContent = `Error loading inventory. ${error.message}`;
+        noInventoryMessage.textContent = `Error loading stash. ${error.message}`;
         noInventoryMessage.style.display = "block";
       }
     }
@@ -47,16 +48,19 @@ document.addEventListener("DOMContentLoaded", () => {
     inventoryTableBody.innerHTML = "";
     items.forEach((item) => {
       const row = document.createElement("tr");
+      if(item.needs_releaf)row.classList.add("low-stock-row");
       row.innerHTML = `
-        <td>${item.strain_name}</td>
-        <td>${item.original_quantity}</td>
-        <td>${item.current_quantity}</td>
-        <td>${item.unit}</td>
-        <td>${item.low_stock_threshold !== null ? item.low_stock_threshold : ""}</td>
+        <td>${escapeHtml(item.strain_name)}</td>
+        <td>${escapeHtml(item.total_quantity)}</td>
+        <td>${escapeHtml(item.current_quantity)}${item.needs_releaf?'<span class="low-stock-tag">Need To Releaf</span>':''}</td>
+        <td>${escapeHtml(unitLabel(item.unit,1))}</td>
+        <td>${item.amount_paid==null?"Unknown":"$"+escapeHtml(item.amount_paid)}</td>
+        <td>${item.unpricedInventory?"Unknown":"$"+escapeHtml(item.inventoryValue)}</td>
+        <td>${escapeHtml(item.low_stock_threshold !== null ? item.low_stock_threshold : "")}</td>
         <td>${new Date(item.last_updated).toLocaleString()}</td>
-        <td>
-          <a href="/edit-inventory.html?id=${item.id}" class="button-link edit">Edit</a>
-          <button class="button-link delete" data-id="${item.id}">Delete</button>
+        <td class="row-actions">
+          <a href="/edit-inventory.html?id=${escapeHtml(item.id)}" class="button-link edit">Edit</a>
+          <button class="button-link delete" data-id="${escapeHtml(item.id)}">Delete</button>
         </td>
       `;
       inventoryTableBody.appendChild(row);
@@ -65,7 +69,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".button-link.delete").forEach((button) => {
       button.addEventListener("click", async (e) => {
         const itemId = e.target.dataset.id;
-        if (confirm("Are you sure you want to delete this item?")) {
+        if (await ledgerConfirm("Are you sure you want to delete this item?")) {
           await deleteInventoryItem(itemId);
         }
       });
@@ -79,10 +83,10 @@ document.addEventListener("DOMContentLoaded", () => {
         const err = await response.json();
         throw new Error(err.error || "Failed to delete item.");
       }
-      displayMessage("Inventory item deleted successfully.");
+      displayMessage("Stash item deleted successfully.");
       fetchInventoryData(getFilterValues());
     } catch (error) {
-      console.error("Error deleting inventory item:", error);
+      console.error("Error deleting stash item:", error);
       displayMessage(`Error deleting item: ${error.message}`, "error");
     }
   }
@@ -114,7 +118,9 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   if (inventoryTableBody) {
-    fetchInventoryData();
+    const query=new URLSearchParams(location.search);
+    for(const key of ['strain_name','stock_status','unit','sort_by']){const field=filterForm.elements[key];if(query.has(key)&&field)field.value=query.get(key);}
+    fetchInventoryData(getFilterValues());
   }
 
   async function loadStrains(selectedId = null) {
@@ -139,7 +145,24 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
-	if (addInventoryForm) {
+  const quantityForm=addInventoryForm||editInventoryForm;
+  let syncUnits;
+  if(quantityForm){
+    const selector=quantityForm.elements.unit, keys=editInventoryForm?['total_quantity','current_quantity','low_stock_threshold']:['total_quantity','low_stock_threshold'];
+    const sync=quantityInputs(quantityForm,keys,selector);
+    let loadedUnit=selector.value;
+    syncUnits=()=>{const mixed=sync();document.getElementById('quantity-conversion-note').hidden=!mixed;loadedUnit=selector.value;};
+    selector.addEventListener('change',()=>{
+      const old=loadedUnit, next=selector.value;
+      if(old==='grams'&&next==='ounces_grams'){
+        syncUnits();for(const key of keys){quantityForm.elements[key+'_grams'].value=quantityForm.elements[key].value;quantityForm.elements[key].value='';}
+      } else if(old==='ounces_grams'&&next==='grams'&&keys.every(key=>!quantityForm.elements[key].value||Number(quantityForm.elements[key].value)===0)){
+        for(const key of keys)quantityForm.elements[key].value=quantityForm.elements[key+'_grams'].value;syncUnits();
+      } else {for(const key of keys){quantityForm.elements[key].value='';quantityForm.elements[key+'_grams'].value='';}syncUnits();}
+    });
+    syncUnits();quantityForm.addEventListener('reset',()=>setTimeout(syncUnits,0));
+  }
+  if (addInventoryForm) {
 	  loadStrains();
 
 	  addInventoryForm.addEventListener("submit", async (e) => {
@@ -147,34 +170,7 @@ document.addEventListener("DOMContentLoaded", () => {
 		const formData = new FormData(addInventoryForm);
 		const data = Object.fromEntries(formData.entries());
 
-		if (!data.current_quantity) {
-		  data.current_quantity = data.total_quantity;
-		}
-
-		data.original_quantity = data.total_quantity;
-
-		const strainId = data.strain_id;
-		const totalQty = parseFloat(data.total_quantity);
-		const amountPaid = parseFloat(data.amount_paid);
-		const newPricePerUnit = amountPaid / totalQty;
-
 		try {
-		  const strainRes = await fetch(`/api/strains/${strainId}`);
-		  if (!strainRes.ok) throw new Error("Failed to fetch strain data");
-		  const strain = await strainRes.json();
-
-		  const oldPrice = parseFloat(strain.price_per_unit || 0);
-		  const averagedPrice =
-			oldPrice > 0 ? (oldPrice + newPricePerUnit) / 2 : newPricePerUnit;
-
-		  const updateRes = await fetch(`/api/strains/${strainId}`, {
-			method: "PUT",
-			headers: { "Content-Type": "application/json" },
-			body: JSON.stringify({ ...strain, price_per_unit: averagedPrice }),
-		  });
-
-		  if (!updateRes.ok) throw new Error("Failed to update strain price");
-
 		  const inventoryRes = await fetch("/api/inventory", {
 			method: "POST",
 			headers: { "Content-Type": "application/json" },
@@ -183,13 +179,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
 		  if (!inventoryRes.ok) {
 			const errorData = await inventoryRes.json();
-			throw new Error(errorData.message || "Failed to add inventory item");
+			throw new Error(errorData.error || "Failed to add stash item");
 		  }
 
-		  displayMessage("Inventory item and price updated successfully!");
+		  displayMessage("Stash item added successfully!");
 		  addInventoryForm.reset();
 		} catch (error) {
-		  console.error("Error adding inventory item:", error);
+		  console.error("Error adding stash item:", error);
 		  displayMessage(error.message, "error");
 		}
 	  });
@@ -202,19 +198,21 @@ document.addEventListener("DOMContentLoaded", () => {
     async function loadInventoryItem(id) {
       try {
         const res = await fetch(`/api/inventory/${id}`);
-        if (!res.ok) throw new Error("Failed to fetch inventory item");
+        if (!res.ok) throw new Error("Failed to fetch stash item");
         const item = await res.json();
 
         await loadStrains(item.strain_id);
 
         document.getElementById("inventory_id").value = item.id;
         document.getElementById("total_quantity").value = item.total_quantity;
+        document.getElementById("amount_paid").value = item.amount_paid ?? "";
         document.getElementById("current_quantity").value = item.current_quantity ?? "";
         document.getElementById("unit").value = item.unit;
         document.getElementById("low_stock_threshold").value = item.low_stock_threshold ?? "";
+        syncUnits();
       } catch (error) {
-        console.error("Error loading inventory item:", error);
-        displayMessage(`Error loading inventory item: ${error.message}`, "error");
+        console.error("Error loading stash item:", error);
+        displayMessage(`Error loading stash item: ${error.message}`, "error");
       }
     }
 
@@ -228,11 +226,6 @@ document.addEventListener("DOMContentLoaded", () => {
 	  const formData = new FormData(editInventoryForm);
 	  const data = Object.fromEntries(formData.entries());
 
-	  data.total_quantity = parseFloat(data.total_quantity);
-	  data.current_quantity = parseFloat(data.current_quantity) || data.total_quantity;
-	  data.original_quantity = data.total_quantity;
-	  data.low_stock_threshold = data.low_stock_threshold ? parseFloat(data.low_stock_threshold) : null;
-
 	  try {
 		const response = await fetch(`/api/inventory/${data.id}`, {
 		  method: "PUT",
@@ -242,20 +235,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
 		if (!response.ok) {
 		  const errorData = await response.json();
-		  throw new Error(errorData.message || "Failed to update inventory item");
+		  throw new Error(errorData.error || "Failed to update stash item");
 		}
 
-		displayMessage("Inventory item updated successfully!");
+		displayMessage("Stash item updated successfully!");
 		setTimeout(() => {
 		  window.location.href = "/inventory.html";
 		}, 1000);
 	  } catch (error) {
-		console.error("Error updating inventory item:", error);
+		console.error("Error updating stash item:", error);
 		displayMessage(error.message, "error");
 	  }
 	});
   }
-
 
   const toggle = document.getElementById("toggleFilter");
   const form = document.getElementById("filterSortInventoryForm");
@@ -264,8 +256,7 @@ document.addEventListener("DOMContentLoaded", () => {
     toggle.addEventListener("click", () => {
       const isVisible = form.style.display === "block";
       form.style.display = isVisible ? "none" : "block";
-      toggle.textContent = (isVisible ? "▶" : "▼") + " Filter & Sort Inventory";
+      toggle.setAttribute("aria-expanded",String(!isVisible));
     });
   }
 });
-

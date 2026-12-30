@@ -13,23 +13,21 @@
   <link rel="manifest" href="/manifest.json">
 </head>
 <body class="is-loading">
-  <nav>
+  <nav aria-label="Main navigation">
     <ul>
       <li><a href="/">Home</a></li>
-      <!-- <li><a href="/strains.html">Strains</a></li> -->
-      <li><a href="/inventory.html">Inventory</a></li>
-      <li><a href="#" onclick="location.reload(); return false;" class="logo-refresh">LEAF LEDGER</a></li>
+      <li><a href="/inventory.html">Stash</a></li>
+      <li><a href="#" class="logo-refresh" aria-label="Refresh this page">LEAF LEDGER</a></li>
       <li><a href="/sessions.html">Session Log</a></li>
 	  <li><a href="#" id="logoutButton">Logout</a></li>
     </ul>
   </nav>
   <div class="container">
-    <h1>Edit Strain</h1>
+    <h1><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#leaf" xlink:href="/assets/icons.svg#leaf" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Edit Strain</h1>
     <div id="message-area"></div>
     <form id="editStrainForm">
       <input type="hidden" id="strain_id" name="id" />
-      
-      <!-- Same form fields as before -->
+
       <div class="form-group">
         <label for="name">Strain Name:*</label>
         <input type="text" id="name" name="name" required />
@@ -40,6 +38,7 @@
           <option value="Indica">Indica</option>
           <option value="Sativa">Sativa</option>
           <option value="Hybrid">Hybrid</option>
+          <option value="Unknown">Unknown</option>
         </select>
       </div>
       <div class="form-group">
@@ -67,10 +66,6 @@
         <input type="date" id="purchase_date" name="purchase_date" />
       </div>
       <div class="form-group">
-        <label for="price_per_unit">Price Per Unit (e.g., per gram):</label>
-        <input type="number" id="price_per_unit" name="price_per_unit" step="0.01" min="0" />
-      </div>
-      <div class="form-group">
         <label for="storage_location">Storage Location:</label>
         <input
           type="text"
@@ -86,12 +81,14 @@
 
       <div class="form-actions">
         <button type="submit" class="button-link">Save Changes</button>
-        <a href="/strains.html" class="button-link button-link-secondary">← Back</a>
+        <a href="/strains.html" class="button-link button-link-secondary"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#back" xlink:href="/assets/icons.svg#back" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Back</a>
       </div>
     </form>
   </div>
 
-  <script src="/js/edit-strain.js"></script>
-  <script src="/js/auth.js" defer></script>
+  <script src="/js/escape.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/edit-strain.js"></script>
 </body>
 </html>

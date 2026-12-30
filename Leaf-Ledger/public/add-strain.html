@@ -13,19 +13,18 @@
   <link rel="manifest" href="/manifest.json">
 </head>
 <body class="is-loading">
-  <nav>
+  <nav aria-label="Main navigation">
     <ul>
       <li><a href="/">Home</a></li>
-      <!-- <li><a href="/strains.html">Strains</a></li> -->
-      <li><a href="/inventory.html">Inventory</a></li>
-      <li><a href="#" onclick="location.reload(); return false;" class="logo-refresh">LEAF LEDGER</a></li>
+      <li><a href="/inventory.html">Stash</a></li>
+      <li><a href="#" class="logo-refresh" aria-label="Refresh this page">LEAF LEDGER</a></li>
       <li><a href="/sessions.html">Session Log</a></li>
 	  <li><a href="#" id="logoutButton">Logout</a></li>
     </ul>
   </nav>
 
   <div class="container">
-    <h1>Add New Strain</h1>
+    <h1><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#plus-leaf" xlink:href="/assets/icons.svg#plus-leaf" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Add New Strain</h1>
     <div id="message-area" role="alert" aria-live="polite"></div>
 
     <form id="addStrainForm" novalidate>
@@ -41,6 +40,7 @@
           <option value="Indica">Indica</option>
           <option value="Sativa">Sativa</option>
           <option value="Hybrid">Hybrid</option>
+          <option value="Unknown">Unknown</option>
         </select>
       </div>
 
@@ -85,12 +85,14 @@
 
       <div class="form-actions">
         <button type="submit" class="button-link">Add Strain</button>
-        <a href="/strains.html" class="button-link button-link-secondary">← Back</a>
+        <a href="/strains.html" class="button-link button-link-secondary"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#back" xlink:href="/assets/icons.svg#back" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Back</a>
       </div>
     </form>
   </div>
 
-  <script src="/js/add-strain.js"></script>
-  <script src="/js/auth.js" defer></script>
+  <script src="/js/escape.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/add-strain.js"></script>
 </body>
 </html>

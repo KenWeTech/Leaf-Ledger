@@ -13,25 +13,22 @@
 	<link rel="manifest" href="/manifest.json">
 </head>
 <body class="is-loading">
-    <nav>
+    <nav aria-label="Main navigation">
         <ul>
             <li><a href="/">Home</a></li>
-            <!-- <li><a href="/strains.html">Strains</a></li> -->
-            <li><a href="/inventory.html">Inventory</a></li>
-            <li><a href="#" onclick="location.reload(); return false;" class="logo-refresh">LEAF LEDGER</a></li>
+            <li><a href="/inventory.html">Stash</a></li>
+            <li><a href="#" class="logo-refresh" aria-label="Refresh this page">LEAF LEDGER</a></li>
             <li><a href="/sessions.html">Session Log</a></li>
 			<li><a href="#" id="logoutButton">Logout</a></li>
         </ul>
     </nav>
     <div class="container">
-        <h1>Strains 🌿</h1>
+        <h1><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#leaf" xlink:href="/assets/icons.svg#leaf" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Strains</h1>
         <div id="message-area"></div>
         <a href="/add-strain.html" class="button-link">Add New Strain</a>
 
         <div class="collapsible-section">
-		  <h3 id="toggleFilter" style="cursor:pointer;">
-			▶ Filter & Sort Strains
-		  </h3>
+		  <h3><button type="button" id="toggleFilter" class="filter-toggle" aria-expanded="false"><svg class="ui-icon" aria-hidden="true" focusable="false"><use href="/assets/icons.svg#chevron" xlink:href="/assets/icons.svg#chevron" xmlns:xlink="http://www.w3.org/1999/xlink"/></svg> Filter & Sort Strains</button></h3>
 		  <form id="filterSortForm" class="filter-form" style="display: none;">
             <div class="form-group">
                 <label for="filterName">Name:</label>
@@ -44,6 +41,7 @@
                     <option value="Indica">Indica</option>
                     <option value="Sativa">Sativa</option>
                     <option value="Hybrid">Hybrid</option>
+          <option value="Unknown">Unknown</option>
                 </select>
             </div>
              <div class="form-group">
@@ -60,7 +58,6 @@
                     <option value="">Any</option>
                     <option value="in_stock">In Stock</option>
                     <option value="out_of_stock">Out of Stock</option>
-                    {/* Low stock is more complex to filter on backend */}
                 </select>
             </div>
             <div class="form-group">
@@ -75,7 +72,7 @@
             <button type="button" id="clearFiltersButton">Clear Filters</button>
         </form>
 
-        <table id="strainsTable">
+        <div class="table-wrapper" tabindex="0" role="region" aria-label="Scrollable records table"><table id="strainsTable">
             <thead>
                 <tr>
                     <th>Name</th>
@@ -90,10 +87,12 @@
             </thead>
             <tbody>
                 </tbody>
-        </table>
+        </table></div>
         <p id="noStrainsMessage" style="display:none;">No strains found matching your criteria, or no strains added yet.</p>
     </div>
+    <script src="/js/escape.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/auth.js"></script>
     <script src="/js/strains.js"></script>
-	<script src="/js/auth.js" defer></script>
 </body>
 </html>

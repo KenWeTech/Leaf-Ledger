@@ -7,7 +7,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function displayMessage(text, type = "success") {
     if (!messageArea) return;
-    messageArea.innerHTML = `<div class="alert ${type === "error" ? "alert-error" : "alert-success"}">${text}</div>`;
+    messageArea.innerHTML = `<div class="alert ${type === "error" ? "alert-error" : "alert-success"}">${escapeHtml(text)}</div>`;
     setTimeout(() => { messageArea.innerHTML = ""; }, 5000);
   }
 
@@ -18,7 +18,10 @@ document.addEventListener("DOMContentLoaded", () => {
         filters.effects = filters.effects.split(",").map(t => t.trim()).filter(Boolean).join(",");
       }
 
-      const queryParams = new URLSearchParams(filters).toString();
+      const query = {...filters};
+      if(query.date_from) {query.from_time=new Date(query.date_from+'T00:00:00').toISOString();delete query.date_from;}
+      if(query.date_to) {const next=new Date(query.date_to+'T00:00:00');next.setDate(next.getDate()+1);query.until_time=next.toISOString();delete query.date_to;}
+      const queryParams = new URLSearchParams(query).toString();
       const response = await fetch(`/api/sessions?${queryParams}`);
       if (!response.ok) throw new Error("Failed to fetch sessions");
 
@@ -44,14 +47,14 @@ document.addEventListener("DOMContentLoaded", () => {
     sessions.forEach(session => {
       const row = document.createElement("tr");
 		row.innerHTML = `
-		  <td><a href="/view-session.html?id=${session.id}">${new Date(session.date_time).toLocaleString()}</a></td>
-		  <td>${session.strain_name || "N/A"}</td>
-		  <td>${session.amount_used != null ? session.amount_used : "N/A"}</td>
-		  <td>${session.unit || "N/A"}</td>
-		  <td>${session.method || "N/A"}</td>
-		  <td>
-			<a href="/edit-session.html?id=${session.id}" class="button-link edit">Edit</a>
-			<button class="button-link delete" data-id="${session.id}">Delete</button>
+		  <td><a href="/view-session.html?id=${escapeHtml(session.id)}">${new Date(session.date_time).toLocaleString()}</a></td>
+		  <td>${escapeHtml(session.strain_name || "N/A")}</td>
+		  <td>${escapeHtml(session.amount_used != null ? session.amount_used : "N/A")}</td>
+		  <td>${escapeHtml(unitLabel(session.unit,session.amount_used)||"N/A")}</td>
+		  <td>${escapeHtml(session.method || "N/A")}</td>
+		  <td class="row-actions">
+			<a href="/edit-session.html?id=${escapeHtml(session.id)}" class="button-link edit">Edit</a>
+			<button class="button-link delete" data-id="${escapeHtml(session.id)}">Delete</button>
 		  </td>
 		`;
       sessionsTableBody.appendChild(row);
@@ -60,7 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.querySelectorAll(".button-link.delete").forEach(button => {
       button.addEventListener("click", async (e) => {
         const id = e.target.dataset.id;
-        if (confirm("Are you sure you want to delete this session?")) {
+        if (await ledgerConfirm("Are you sure you want to delete this session?")) {
           await deleteSession(id);
         }
       });
@@ -110,9 +113,9 @@ document.addEventListener("DOMContentLoaded", () => {
     toggle.addEventListener("click", () => {
       const isVisible = form.style.display === "block";
       form.style.display = isVisible ? "none" : "block";
-      toggle.textContent = (isVisible ? "▶" : "▼") + " Filter & Sort Inventory";
+      toggle.setAttribute("aria-expanded",String(!isVisible));
     });
   }
-  
+
   fetchSessions();
 });
