@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/KenWeTech/Leaf-Ledger/blob/main//Leaf-Ledger/public/assets/logo.png?raw=true" alt="PanelKeeper Logo" width="200"/>
+  <img src="Leaf-Ledger/public/assets/logo.png" alt="Leaf Ledger Logo" width="200"/>
 </p>
 
 # Leaf Ledger
@@ -8,13 +8,13 @@ A self-hosted cannabis inventory tracker and personal session journal. Keep trac
 
 ## Features
 
-- **The Rollup** — an overview of your strains, stash, remaining quantities, low stock, session count, and remaining stash value.
+- **The Rollup** — an overview of your strains, stash, remaining quantities, Releaf alerts, session count, and remaining stash value.
 - **Strains** — catalog strains by type, THC and CBD percentages, brand, and other details.
 - **Stash** — track separate purchases, amounts paid, remaining quantities, stock history, and storage details. Each purchase has its own cost.
 - **Session Log** — record consumption, methods, effects, duration, and notes. Logged consumption updates the associated stash item.
 - **Sticky Picks** — keep your favorite strains close at hand.
 - **Blaze Up?** — get a random pick from your available strains.
-- **Need To Releaf** — set a Releaf Point for each stash item and use **Re-Up?** to find items that are running low.
+- **Need To Releaf** — optionally set a Releaf Point for stash items you do not want to run out of. Use **Re-Up?** to find items at or below their chosen threshold. 
 - **Flexible measurements** — grams, ounces (including ounces + grams), milligrams, kilograms, pounds, milliliters, liters, US fluid ounces, and pieces. Compatible units are converted without combining weight, volume, and counts.
 - **Private, self-hosted access** — single-account login, responsive web interface, local network discovery, and SQLite backup and restore.
 
@@ -37,12 +37,18 @@ Open `http://localhost:4420` or `http://<server-ip>:4420` from another device on
 
 #### Docker Compose
 
+Quick start with the default settings included. Save as `compose.yaml`; no `.env` file is needed.
+
 ```yaml
 services:
   leaf-ledger:
     image: ghcr.io/kenwetech/leaf-ledger:latest
     container_name: leaf-ledger
     restart: unless-stopped
+    environment:
+      ENABLE_HTTPS: "false"
+      REVERSE_PROXY_ENABLED: "false"
+      # SESSION_SECRET: "your-own-random-secret" # Optional; generated automatically if omitted.
     ports:
       - "4420:4420"
     volumes:
@@ -73,15 +79,14 @@ Open `http://leafledger.local:4420` on a device that supports mDNS. Discovery de
 
 ### Node.js
 
-Alternatively, download or clone the repository and use Node.js 24 or newer:
+For a standalone installation, download the ZIP from [GitHub Releases](https://github.com/KenWeTech/Leaf-Ledger/releases), extract it, and use Node.js 24 or newer. Open a terminal in the extracted application directory containing `package.json`:
 
 ```bash
-cd Leaf-Ledger
 npm install
 npm start
 ```
 
-Run these commands from the application directory containing `package.json`.
+Open `http://localhost:4420`.
 
 ## First run
 
@@ -91,7 +96,7 @@ The application supports one account. Change your username or password in Settin
 
 ## Configuration
 
-No `.env` file is required. To customize a native installation, copy `example.env` to `.env` in the application directory. For Docker, use environment variables or Compose's `environment` section.
+All configuration is optional. Set environment variables directly, use Docker’s `-e` option or Compose’s `environment` section, or copy `example.env` to `.env` in the application directory for a standalone installation. No `.env` file is required.
 
 | Variable | Default | Description |
 | --- | --- | --- |
@@ -104,14 +109,12 @@ No `.env` file is required. To customize a native installation, copy `example.en
 
 ### HTTPS and reverse proxies
 
-For Nginx Proxy Manager, Cloudflare Tunnel, or another TLS-terminating reverse proxy, set:
+For Nginx Proxy Manager, Cloudflare Tunnel, or another TLS-terminating reverse proxy, set the following environment variables (in Compose, change the matching values under `environment`):
 
 ```dotenv
 ENABLE_HTTPS=false
 REVERSE_PROXY_ENABLED=true
 ```
-
-Point the proxy to Leaf Ledger's HTTP backend on port `4420`. No local certificates are required. Only enable proxy trust with a trusted proxy; restrict direct backend access to trusted devices. Use HTTPS for internet-facing access.
 
 For native HTTPS, set `ENABLE_HTTPS=true` and supply `cert.pem` and `key.pem` in the application's `ssl` directory (mount it at `/app/ssl` for Docker). Use a certificate trusted for your hostname. HTTPS uses the same configured port as HTTP; only one protocol is served directly at a time.
 
