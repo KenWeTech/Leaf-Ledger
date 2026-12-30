@@ -1,7 +1,7 @@
 {
   "name": "Leaf Ledger",
   "version": "1.1.8",
-  "description": "A cannabis inventory tracker and personal session journal.",
+  "description": "A cannabis inventory tracker and personal session journal for managing strains, stash, consumption, and favorites.",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
